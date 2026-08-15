@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { gallery, highlights, site } from '../data/site.js';
+
+const description =
+  'Dois chalés aconchegantes em Azambuja, Pedras Grandes, com vista para o vale e para a réplica da Torre de Pisa.';
+---
+
+<BaseLayout title={`${site.name} | Pedras Grandes`} description={description}>
+  <header class="site-header" data-header>
+    <a class="brand" href="#inicio" aria-label="Chalés Vale di Pisa — início">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <strong>Vale di Pisa</strong>
+        <small>Chalés</small>
+      </span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <a href="#experiencia">A experiência</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+
+    <a class="header-cta" href={site.instagram} target="_blank" rel="noreferrer">
+      Reservar
+      <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img
+        class="hero-image"
+        src="/images/chales-vista-do-vale.jpg"
+        alt="Chalés Vale di Pisa cercados pelas montanhas de Azambuja"
+        width="1440"
+        height="1080"
+        fetchpriority="high"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-reveal">{site.eyebrow}</p>
+        <h1 id="hero-title" class="hero-reveal">Seu tempo<br /><em>desacelera aqui.</em></h1>
+        <p class="hero-copy hero-reveal">{site.description}</p>
+        <div class="hero-actions hero-reveal">
+          <a class="button button-light" href={site.instagram} target="_blank" rel="noreferrer">
+            Consultar disponibilidade
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#experiencia">Conhecer os chalés <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <a class="hero-location" href={site.location} target="_blank" rel="noreferrer">
+        <span aria-hidden="true">⌖</span>
+        {site.address}
+      </a>
+    </section>
+
+    <section class="intro section" id="experiencia">
+      <div class="section-kicker reveal">
+        <span>01</span>
+        <p>Uma pausa no vale</p>
+      </div>
+      <div class="intro-copy reveal">
+        <h2>Dois refúgios.<br />Uma vista <em>inesquecível.</em></h2>
+        <p>
+          No interior de Pedras Grandes, os Chalés Vale di Pisa combinam a presença da madeira,
+          o silêncio das montanhas e uma paisagem que muda com a luz do dia.
+        </p>
+      </div>
+      <figure class="intro-image reveal image-reveal">
+        <img
+          src="/images/interior-chale-madeira.jpg"
+          alt="Interior em madeira com vista para as montanhas"
+          width="1440"
+          height="1920"
+          loading="lazy"
+        />
+        <figcaption>Conforto por dentro.<br />Natureza por todos os lados.</figcaption>
+      </figure>
+    </section>
+
+    <section class="highlights section" aria-label="Destaques dos chalés">
+      {highlights.map((item) => (
+        <article class="highlight reveal">
+          <span class="highlight-number">{item.number}</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="gallery-section section" id="galeria" aria-labelledby="gallery-title">
+      <div class="gallery-heading reveal">
+        <div class="section-kicker">
+          <span>02</span>
+          <p>Por aqui</p>
+        </div>
+        <h2 id="gallery-title">Um lugar para<br /><em>sentir de perto.</em></h2>
+        <p>Conheça os ambientes, a vista e os detalhes que esperam por você.</p>
+      </div>
+
+      <div class="gallery-grid">
+        {gallery.map((image, index) => (
+          <button
+            class:list={['gallery-item', image.className, 'reveal']}
+            type="button"
+            data-gallery-index={index}
+            aria-label={`Ampliar foto: ${image.label}`}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              width="1000"
+              height="1300"
+              loading="lazy"
+            />
+            <span>{image.label}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section class="location section" id="localizacao">
+      <div class="location-photo reveal image-reveal">
+        <img
+          src="/images/vista-varanda-montanhas.jpg"
+          alt="Vista para as montanhas a partir da varanda do chalé"
+          width="1350"
+          height="1800"
+          loading="lazy"
+        />
+      </div>
+      <div class="location-copy reveal">
+        <div class="section-kicker light">
+          <span>03</span>
+          <p>Onde estamos</p>
+        </div>
+        <h2>No coração<br />de <em>Azambuja.</em></h2>
+        <p>
+          Em Pedras Grandes, no sul de Santa Catarina, com a réplica da Torre de Pisa compondo a
+          paisagem do vale.
+        </p>
+        <p class="address">{site.address}</p>
+        <a class="button button-outline" href={site.location} target="_blank" rel="noreferrer">
+          Ver no mapa
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="final-cta-inner reveal">
+        <p class="eyebrow">Sua próxima pausa</p>
+        <h2>O vale está<br /><em>esperando por você.</em></h2>
+        <p>Consulte as datas disponíveis diretamente pelo Instagram.</p>
+        <a class="button button-dark" href={site.instagram} target="_blank" rel="noreferrer">
+          Falar com os Chalés
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand brand-footer" href="#inicio">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <strong>Vale di Pisa</strong>
+        <small>Chalés</small>
+      </span>
+    </a>
+    <p>{site.address}</p>
+    <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+  </footer>
+
+  <a
+    class="floating-reserve"
+    href={site.instagram}
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Consultar disponibilidade pelo Instagram"
+  >
+    <span>Reservar</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  <dialog class="lightbox" data-lightbox aria-label="Visualização ampliada da galeria">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Fechar imagem">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Foto anterior">←</button>
+    <figure>
+      <img data-lightbox-image src="" alt="" />
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Próxima foto">→</button>
+  </dialog>
+
+  <script define:vars={{ gallery }}>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const header = document.querySelector('[data-header]');
+
+    if (!reducedMotion) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+    }
+
+    const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 40);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    const lightbox = document.querySelector('[data-lightbox]');
+    const lightboxImage = document.querySelector('[data-lightbox-image]');
+    const lightboxCaption = document.querySelector('[data-lightbox-caption]');
+    let currentIndex = 0;
+
+    const renderLightbox = () => {
+      const item = gallery[currentIndex];
+      if (!(lightboxImage instanceof HTMLImageElement) || !lightboxCaption) return;
+      lightboxImage.src = item.src;
+      lightboxImage.alt = item.alt;
+      lightboxCaption.textContent = item.label;
+    };
+
+    const openLightbox = (index) => {
+      if (!(lightbox instanceof HTMLDialogElement)) return;
+      currentIndex = index;
+      renderLightbox();
+      lightbox.showModal();
+      document.body.classList.add('lightbox-open');
+    };
+
+    const closeLightbox = () => {
+      if (!(lightbox instanceof HTMLDialogElement)) return;
+      lightbox.close();
+      document.body.classList.remove('lightbox-open');
+    };
+
+    document.querySelectorAll('[data-gallery-index]').forEach((button) => {
+      button.addEventListener('click', () => openLightbox(Number(button.getAttribute('data-gallery-index'))));
+    });
+
+    document.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+    document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
+      renderLightbox();
+    });
+    document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % gallery.length;
+      renderLightbox();
+    });
+
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  </script>
+</BaseLayout>
+
