@@ -5,6 +5,8 @@ export const site = {
   description:
     'Dois refúgios aconchegantes entre o verde, com vista para o vale e para a réplica da Torre de Pisa.',
   instagram: 'https://www.instagram.com/chalesvaledipisa/',
+  whatsapp:
+    'https://wa.me/5548996944682?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20a%20disponibilidade%20dos%20Chal%C3%A9s%20Vale%20di%20Pisa.',
   location:
     'https://www.google.com/maps/search/?api=1&query=Azambuja%2C+Pedras+Grandes%2C+SC+88725-000',
   address: 'Azambuja, Pedras Grandes — SC, 88725-000'
@@ -72,4 +74,3 @@ export const gallery = [
     label: 'Vista noturna'
   }
 ];
-
